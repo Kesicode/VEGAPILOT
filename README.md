@@ -343,7 +343,7 @@ Desktop simulation cannot reproduce every physical flight condition or hardware 
 
 Do not use this software to operate an aircraft without completing the necessary hardware validation, independent safety review, operational testing and applicable regulatory requirements.
 
----
+----
 
 **VEGAPILOT — Engineering autonomy, one milestone at a time.**
 
