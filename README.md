@@ -123,8 +123,8 @@ Exact hardware configuration and target compatibility remain subject to hardware
 | Phase 6.2 | System verification and defect audit | Completed |
 | Phase 6.3 | Safety and GCS defect remediation | Completed |
 | Phase 6.4 | Desktop SIL software qualification | Completed |
-| Phase 7 | Hardware bring-up preparation and dependency investigation | Completed |
-| Phase 8 | Licensing and repository governance | Documentation prepared; publication pending |
+| Phase 7 | Hardware bring-up preparation and dependency investigation | Preparation completed; physical bring-up remains blocked pending hardware and toolchain validation |
+| Phase 8 | Licensing and repository governance | Deferred until hardware development is complete |
 
 ### Software qualification evidence
 
@@ -192,51 +192,82 @@ Outstanding validation areas include:
 
 ## Repository structure
 
+The repository is organized around the flight firmware, simulation, ground control station, verification suites and engineering documentation.
+
 ```text
 VEGAPILOT/
+├── assets/
+│   └── images/
+│       └── vegapilot-hero.jpg
+├── communication/
+│   ├── mavlink/
+│   ├── protocol/
+│   └── telemetry/
+├── documentation/
+│   ├── ARCHITECTURE.md
+│   ├── BUILD_GUIDE.md
+│   ├── CHANGELOG.md
+│   ├── DEVELOPMENT_ROADMAP.md
+│   ├── M1_COMPLETION_REPORT.md
+│   ├── REQUIREMENTS.md
+│   ├── RESEARCH_REPORT.md
+│   ├── SAFETY_CASE.md
+│   ├── TESTING_GUIDE.md
+│   └── THIRD_PARTY_COMPONENTS.md
 ├── firmware/
-│   ├── core/
-│   ├── hal/
-│   ├── failsafe/
-│   ├── mixer/
-│   ├── drivers/
-│   ├── sensors/
-│   ├── estimator/
 │   ├── control/
+│   ├── core/
+│   ├── drivers/
+│   ├── estimator/
+│   ├── failsafe/
 │   ├── flight_modes/
+│   ├── hal/
+│   ├── logger/
+│   ├── mixer/
 │   ├── navigation/
-│   └── communication/
-│
+│   ├── sensors/
+│   ├── startup/
+│   └── telemetry/
 ├── gcs/
 │   ├── backend/
 │   ├── communication/
+│   ├── documentation/
 │   └── frontend/
-│
-├── simulation/
-├── tests/
-├── scripts/
 ├── research/
-├── documentation/
-├── docs/
-│   └── governance/
-│
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   └── PULL_REQUEST_TEMPLATE.md
-│
+│   └── nidar_official/
+├── scripts/
+├── simulation/
+│   ├── adapters/
+│   ├── configuration/
+│   ├── models/
+│   └── scenarios/
+├── tests/
+│   ├── integration/
+│   ├── safety/
+│   ├── simulation/
+│   └── unit/
+├── third_party/
 ├── CMakeLists.txt
-├── README.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── LICENSE
-├── NOTICE
-├── SECURITY.md
-├── SUPPORT.md
-├── CODE_OF_CONDUCT.md
-├── COPYRIGHT.md
-├── THIRD_PARTY_NOTICES.md
-└── CITATION.cff
+└── README.md
 ```
+
+---
+
+## Key documentation
+
+| Document | Purpose |
+|---|---|
+| [System Architecture](documentation/ARCHITECTURE.md) | Firmware, HAL, simulation and GCS architecture |
+| [Requirements & Traceability](documentation/REQUIREMENTS.md) | Project and competition requirement tracking |
+| [Development Roadmap](documentation/DEVELOPMENT_ROADMAP.md) | Development phases, milestone gates and progress |
+| [Safety Case](documentation/SAFETY_CASE.md) | Safety invariants, arming and failsafe design |
+| [Build Guide](documentation/BUILD_GUIDE.md) | Build environment and build workflow |
+| [Testing Guide](documentation/TESTING_GUIDE.md) | Unit, integration, simulation and safety verification |
+| [Research Report](documentation/RESEARCH_REPORT.md) | Initial technical research and feasibility work |
+| [Third-Party Components](documentation/THIRD_PARTY_COMPONENTS.md) | Evaluated external projects and component licensing notes |
+| [Changelog](documentation/CHANGELOG.md) | Recorded project changes and milestones |
+
+---
 
 ---
 
@@ -294,13 +325,11 @@ Project contributors, roles and acknowledgments should be maintained in the repo
 
 ## Licensing and third-party components
 
-The project's licensing and contributor-ownership review is in progress.
+Project-wide licensing and contributor-ownership decisions have not been finalized. The licensing and governance work is intentionally deferred until hardware development is complete.
 
-The presence of licensing documents in this repository should not be interpreted as confirmation that every existing contribution or third-party research document is covered by a single project-wide license.
+No blanket license claim is made for the entire repository. Third-party software, externally copyrighted research documents and other reference materials remain subject to their respective licenses, copyright notices and redistribution terms.
 
-Third-party software, externally copyrighted research documents and other reference materials retain their respective licensing and redistribution requirements.
-
-See `docs/governance/` and `THIRD_PARTY_NOTICES.md` for the current audit and publication status.
+For the currently documented evaluation of external software and components, see [Third-Party Components](documentation/THIRD_PARTY_COMPONENTS.md).
 
 ---
 
